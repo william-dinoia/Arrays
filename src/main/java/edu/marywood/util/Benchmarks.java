@@ -61,7 +61,11 @@ public class Benchmarks {
     @Param({"0", "1", "10", "100", "1000", "10000", "100000", "1000000"})
     private int size;
 
-    /** The main method of {@link Benchmarks}. */
+    /**
+     * The main method of {@link Benchmarks}.
+     *
+     * @throws RunnerException if {@link Runner} throws an exception.
+     */
     public static void main() throws RunnerException {
         OptionsBuilder optionsBuilder = new OptionsBuilder();
         optionsBuilder.include(Benchmarks.class.getSimpleName());
