@@ -91,6 +91,9 @@
           <additionalOptions>
             <additionalOption>--add-modules=jdk.incubator.vector</additionalOption>
           </additionalOptions>
+          <sourceFileExcludes>
+            <sourceFileExclude>edu/marywood/util/Benchmarks.java</sourceFileExclude>
+          </sourceFileExcludes>
         </configuration>
       </plugin>
       <plugin>
