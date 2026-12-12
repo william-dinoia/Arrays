@@ -36,7 +36,13 @@ mvn test
 
 ```shell
 mvn package
-java --add-modules=jdk.incubator.vector --enable-preview -jar target/Arrays-1.0.0-SNAPSHOT.jar
+java \
+--enable-preview \
+--add-modules=jdk.incubator.vector \
+-XX:+UnlockDiagnosticVMOptions \
+-XX:DisableIntrinsic=_vectorizedHashCode \
+-XX:DisableIntrinsic=_vectorizedMismatch \
+-jar target/Arrays-1.0.0-SNAPSHOT.jar
 ```
 
 ### JavaDoc
