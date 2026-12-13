@@ -13,29 +13,28 @@ This project mirrors a subset of methods from the Java utility class, util.Array
 
 ## Maven Commands
 
+### Spotless
+
+```shell
+mvn spotless:apply
+```
+
 ### Checkstyle
 
 ```shell
 mvn checkstyle:check
 ```
 
-### Spotless
-
-```shell
-mvn spotless:check
-mvn spotless:apply
-```
-
 ### JUnit
 
 ```shell
-mvn test
+mvn clean test
 ```
 
 ### JMH
 
 ```shell
-mvn package
+mvn clean package
 java \
 --enable-preview \
 --add-modules=jdk.incubator.vector \
