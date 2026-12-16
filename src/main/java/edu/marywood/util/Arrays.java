@@ -644,10 +644,30 @@ public final class Arrays {
     public static int hashCode(double[] doubleArray) {
         if (doubleArray == null) {
             return 0;
+        } else if (doubleArray.length == 0) {
+            return 1;
         } else {
             int hashCode = 1;
-            for (double element : doubleArray) {
-                hashCode = PRIME * hashCode + Double.hashCode(element);
+            int index = 0;
+            switch (doubleArray.length % 4) {
+                case 0:
+                    hashCode = PRIME * hashCode + Double.hashCode(doubleArray[index++]);
+                case 3:
+                    hashCode = PRIME * hashCode + Double.hashCode(doubleArray[index++]);
+                case 2:
+                    hashCode = PRIME * hashCode + Double.hashCode(doubleArray[index++]);
+                case 1:
+                    hashCode = PRIME * hashCode + Double.hashCode(doubleArray[index++]);
+                default:
+                    break;
+            }
+            while (index < doubleArray.length) {
+                hashCode =
+                        PRIME * PRIME * PRIME * PRIME * hashCode
+                                + PRIME * PRIME * PRIME * Double.hashCode(doubleArray[index++])
+                                + PRIME * PRIME * Double.hashCode(doubleArray[index++])
+                                + PRIME * Double.hashCode(doubleArray[index++])
+                                + Double.hashCode(doubleArray[index++]);
             }
             return hashCode;
         }
