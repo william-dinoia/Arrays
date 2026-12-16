@@ -682,10 +682,30 @@ public final class Arrays {
     public static int hashCode(float[] floatArray) {
         if (floatArray == null) {
             return 0;
+        } else if (floatArray.length == 0) {
+            return 1;
         } else {
             int hashCode = 1;
-            for (float element : floatArray) {
-                hashCode = PRIME * hashCode + Float.hashCode(element);
+            int index = 0;
+            switch (floatArray.length % 4) {
+                case 0:
+                    hashCode = PRIME * hashCode + Float.hashCode(floatArray[index++]);
+                case 3:
+                    hashCode = PRIME * hashCode + Float.hashCode(floatArray[index++]);
+                case 2:
+                    hashCode = PRIME * hashCode + Float.hashCode(floatArray[index++]);
+                case 1:
+                    hashCode = PRIME * hashCode + Float.hashCode(floatArray[index++]);
+                default:
+                    break;
+            }
+            while (index < floatArray.length) {
+                hashCode =
+                        PRIME * PRIME * PRIME * PRIME * hashCode
+                                + PRIME * PRIME * PRIME * Float.hashCode(floatArray[index++])
+                                + PRIME * PRIME * Float.hashCode(floatArray[index++])
+                                + PRIME * Float.hashCode(floatArray[index++])
+                                + Float.hashCode(floatArray[index++]);
             }
             return hashCode;
         }
