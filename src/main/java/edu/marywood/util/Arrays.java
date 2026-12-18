@@ -614,9 +614,9 @@ public final class Arrays {
             }
             while (index < booleanArray.length) {
                 hashCode =
-                        PRIME * PRIME * PRIME * PRIME * hashCode
-                                + PRIME * PRIME * PRIME * (booleanArray[index++] ? TRUE : FALSE)
-                                + PRIME * PRIME * (booleanArray[index++] ? TRUE : FALSE)
+                        PRIME_PRIME_PRIME_PRIME * hashCode
+                                + PRIME_PRIME_PRIME * (booleanArray[index++] ? TRUE : FALSE)
+                                + PRIME_PRIME * (booleanArray[index++] ? TRUE : FALSE)
                                 + PRIME * (booleanArray[index++] ? TRUE : FALSE)
                                 + (booleanArray[index++] ? TRUE : FALSE);
             }
