@@ -633,10 +633,30 @@ public final class Arrays {
     public static int hashCode(byte[] byteArray) {
         if (byteArray == null) {
             return 0;
+        } else if (byteArray.length == 0) {
+            return 1;
         } else {
             int hashCode = 1;
-            for (byte element : byteArray) {
-                hashCode = PRIME * hashCode + Byte.hashCode(element);
+            int index = 0;
+            switch (byteArray.length % 4) {
+                case 0:
+                    hashCode = PRIME * hashCode + byteArray[index++];
+                case 3:
+                    hashCode = PRIME * hashCode + byteArray[index++];
+                case 2:
+                    hashCode = PRIME * hashCode + byteArray[index++];
+                case 1:
+                    hashCode = PRIME * hashCode + byteArray[index++];
+                default:
+                    break;
+            }
+            while (index < byteArray.length) {
+                hashCode =
+                        PRIME_PRIME_PRIME_PRIME * hashCode
+                                + PRIME_PRIME_PRIME * byteArray[index++]
+                                + PRIME_PRIME * byteArray[index++]
+                                + PRIME * byteArray[index++]
+                                + byteArray[index++];
             }
             return hashCode;
         }
