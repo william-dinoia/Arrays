@@ -592,10 +592,30 @@ public final class Arrays {
     public static int hashCode(boolean[] booleanArray) {
         if (booleanArray == null) {
             return 0;
+        } else if (booleanArray.length == 0) {
+            return 1;
         } else {
             int hashCode = 1;
-            for (boolean element : booleanArray) {
-                hashCode = PRIME * hashCode + Boolean.hashCode(element);
+            int index = 0;
+            switch (booleanArray.length % 4) {
+                case 0:
+                    hashCode = PRIME * hashCode + (booleanArray[index++] ? TRUE : FALSE);
+                case 3:
+                    hashCode = PRIME * hashCode + (booleanArray[index++] ? TRUE : FALSE);
+                case 2:
+                    hashCode = PRIME * hashCode + (booleanArray[index++] ? TRUE : FALSE);
+                case 1:
+                    hashCode = PRIME * hashCode + (booleanArray[index++] ? TRUE : FALSE);
+                default:
+                    break;
+            }
+            while (index < booleanArray.length) {
+                hashCode =
+                        PRIME * PRIME * PRIME * PRIME * hashCode
+                                + PRIME * PRIME * PRIME * (booleanArray[index++] ? TRUE : FALSE)
+                                + PRIME * PRIME * (booleanArray[index++] ? TRUE : FALSE)
+                                + PRIME * (booleanArray[index++] ? TRUE : FALSE)
+                                + (booleanArray[index++] ? TRUE : FALSE);
             }
             return hashCode;
         }
