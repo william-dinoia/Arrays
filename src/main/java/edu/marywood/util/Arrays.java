@@ -17,6 +17,7 @@ import jdk.incubator.vector.ShortVector;
 public final class Arrays {
     private static final int FALSE = Boolean.hashCode(false);
     private static final int PRIME = 31;
+    private static final int TRUE = Boolean.hashCode(true);
 
     private Arrays() throws UnsupportedOperationException {
         throw new UnsupportedOperationException();
