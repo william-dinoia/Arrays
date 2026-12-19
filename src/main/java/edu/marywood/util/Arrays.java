@@ -638,23 +638,23 @@ public final class Arrays {
             int index = 0;
             switch (byteArray.length % 4) {
                 case 0:
-                    hashCode = PRIME * hashCode + byteArray[index++];
+                    hashCode = PRIME * hashCode + Byte.hashCode(byteArray[index++]);
                 case 3:
-                    hashCode = PRIME * hashCode + byteArray[index++];
+                    hashCode = PRIME * hashCode + Byte.hashCode(byteArray[index++]);
                 case 2:
-                    hashCode = PRIME * hashCode + byteArray[index++];
+                    hashCode = PRIME * hashCode + Byte.hashCode(byteArray[index++]);
                 case 1:
-                    hashCode = PRIME * hashCode + byteArray[index++];
+                    hashCode = PRIME * hashCode + Byte.hashCode(byteArray[index++]);
                 default:
                     break;
             }
             while (index < byteArray.length) {
                 hashCode =
-                        PRIME_PRIME_PRIME_PRIME * hashCode
-                                + PRIME_PRIME_PRIME * byteArray[index++]
-                                + PRIME_PRIME * byteArray[index++]
-                                + PRIME * byteArray[index++]
-                                + byteArray[index++];
+                        PRIME * PRIME * PRIME * PRIME * hashCode
+                                + PRIME * PRIME * PRIME * Byte.hashCode(byteArray[index++])
+                                + PRIME * PRIME * Byte.hashCode(byteArray[index++])
+                                + PRIME * Byte.hashCode(byteArray[index++])
+                                + Byte.hashCode(byteArray[index++]);
             }
             return hashCode;
         }
@@ -669,10 +669,30 @@ public final class Arrays {
     public static int hashCode(char[] charArray) {
         if (charArray == null) {
             return 0;
+        } else if (charArray.length == 0) {
+            return 1;
         } else {
             int hashCode = 1;
-            for (char element : charArray) {
-                hashCode = PRIME * hashCode + Character.hashCode(element);
+            int index = 0;
+            switch (charArray.length % 4) {
+                case 0:
+                    hashCode = PRIME * hashCode + Character.hashCode(charArray[index++]);
+                case 3:
+                    hashCode = PRIME * hashCode + Character.hashCode(charArray[index++]);
+                case 2:
+                    hashCode = PRIME * hashCode + Character.hashCode(charArray[index++]);
+                case 1:
+                    hashCode = PRIME * hashCode + Character.hashCode(charArray[index++]);
+                default:
+                    break;
+            }
+            while (index < charArray.length) {
+                hashCode =
+                        PRIME * PRIME * PRIME * PRIME * hashCode
+                                + PRIME * PRIME * PRIME * Character.hashCode(charArray[index++])
+                                + PRIME * PRIME * Character.hashCode(charArray[index++])
+                                + PRIME * Character.hashCode(charArray[index++])
+                                + Character.hashCode(charArray[index++]);
             }
             return hashCode;
         }
