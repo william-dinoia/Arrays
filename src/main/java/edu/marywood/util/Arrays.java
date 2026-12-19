@@ -600,23 +600,23 @@ public final class Arrays {
             int index = 0;
             switch (booleanArray.length % 4) {
                 case 0:
-                    hashCode = PRIME * hashCode + (booleanArray[index++] ? TRUE : FALSE);
+                    hashCode = PRIME * hashCode + Boolean.hashCode(booleanArray[index++]);
                 case 3:
-                    hashCode = PRIME * hashCode + (booleanArray[index++] ? TRUE : FALSE);
+                    hashCode = PRIME * hashCode + Boolean.hashCode(booleanArray[index++]);
                 case 2:
-                    hashCode = PRIME * hashCode + (booleanArray[index++] ? TRUE : FALSE);
+                    hashCode = PRIME * hashCode + Boolean.hashCode(booleanArray[index++]);
                 case 1:
-                    hashCode = PRIME * hashCode + (booleanArray[index++] ? TRUE : FALSE);
+                    hashCode = PRIME * hashCode + Boolean.hashCode(booleanArray[index++]);
                 default:
                     break;
             }
             while (index < booleanArray.length) {
                 hashCode =
-                        PRIME_PRIME_PRIME_PRIME * hashCode
-                                + PRIME_PRIME_PRIME * (booleanArray[index++] ? TRUE : FALSE)
-                                + PRIME_PRIME * (booleanArray[index++] ? TRUE : FALSE)
-                                + PRIME * (booleanArray[index++] ? TRUE : FALSE)
-                                + (booleanArray[index++] ? TRUE : FALSE);
+                        PRIME * PRIME * PRIME * PRIME * hashCode
+                                + PRIME * PRIME * PRIME * Boolean.hashCode(booleanArray[index++])
+                                + PRIME * PRIME * Boolean.hashCode(booleanArray[index++])
+                                + PRIME * Boolean.hashCode(booleanArray[index++])
+                                + Boolean.hashCode(booleanArray[index++]);
             }
             return hashCode;
         }
