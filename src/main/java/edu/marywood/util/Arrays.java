@@ -821,10 +821,30 @@ public final class Arrays {
     public static int hashCode(long[] longArray) {
         if (longArray == null) {
             return 0;
+        } else if (longArray.length == 0) {
+            return 1;
         } else {
             int hashCode = 1;
-            for (long element : longArray) {
-                hashCode = PRIME * hashCode + Long.hashCode(element);
+            int index = 0;
+            switch (longArray.length % 4) {
+                case 0:
+                    hashCode = PRIME * hashCode + Long.hashCode(longArray[index++]);
+                case 3:
+                    hashCode = PRIME * hashCode + Long.hashCode(longArray[index++]);
+                case 2:
+                    hashCode = PRIME * hashCode + Long.hashCode(longArray[index++]);
+                case 1:
+                    hashCode = PRIME * hashCode + Long.hashCode(longArray[index++]);
+                default:
+                    break;
+            }
+            while (index < longArray.length) {
+                hashCode =
+                        PRIME * PRIME * PRIME * PRIME * hashCode
+                                + PRIME * PRIME * PRIME * Long.hashCode(longArray[index++])
+                                + PRIME * PRIME * Long.hashCode(longArray[index++])
+                                + PRIME * Long.hashCode(longArray[index++])
+                                + Long.hashCode(longArray[index++]);
             }
             return hashCode;
         }
