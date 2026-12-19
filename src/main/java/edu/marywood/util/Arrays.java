@@ -19,7 +19,6 @@ public final class Arrays {
     private static final int PRIME_PRIME = 31 * 31;
     private static final int PRIME_PRIME_PRIME = 31 * 31 * 31;
     private static final int PRIME_PRIME_PRIME_PRIME = 31 * 31 * 31 * 31;
-    private static final int TRUE = Boolean.hashCode(true);
 
     private Arrays() throws UnsupportedOperationException {
         throw new UnsupportedOperationException();
