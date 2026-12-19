@@ -783,10 +783,30 @@ public final class Arrays {
     public static int hashCode(int[] intArray) {
         if (intArray == null) {
             return 0;
+        } else if (intArray.length == 0) {
+            return 1;
         } else {
             int hashCode = 1;
-            for (int element : intArray) {
-                hashCode = PRIME * hashCode + Integer.hashCode(element);
+            int index = 0;
+            switch (intArray.length % 4) {
+                case 0:
+                    hashCode = PRIME * hashCode + Integer.hashCode(intArray[index++]);
+                case 3:
+                    hashCode = PRIME * hashCode + Integer.hashCode(intArray[index++]);
+                case 2:
+                    hashCode = PRIME * hashCode + Integer.hashCode(intArray[index++]);
+                case 1:
+                    hashCode = PRIME * hashCode + Integer.hashCode(intArray[index++]);
+                default:
+                    break;
+            }
+            while (index < intArray.length) {
+                hashCode =
+                        PRIME * PRIME * PRIME * PRIME * hashCode
+                                + PRIME * PRIME * PRIME * Integer.hashCode(intArray[index++])
+                                + PRIME * PRIME * Integer.hashCode(intArray[index++])
+                                + PRIME * Integer.hashCode(intArray[index++])
+                                + Integer.hashCode(intArray[index++]);
             }
             return hashCode;
         }
