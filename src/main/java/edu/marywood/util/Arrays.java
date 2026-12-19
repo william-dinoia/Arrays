@@ -859,10 +859,30 @@ public final class Arrays {
     public static int hashCode(short[] shortArray) {
         if (shortArray == null) {
             return 0;
+        } else if (shortArray.length == 0) {
+            return 1;
         } else {
             int hashCode = 1;
-            for (short element : shortArray) {
-                hashCode = PRIME * hashCode + Short.hashCode(element);
+            int index = 0;
+            switch (shortArray.length % 4) {
+                case 0:
+                    hashCode = PRIME * hashCode + Short.hashCode(shortArray[index++]);
+                case 3:
+                    hashCode = PRIME * hashCode + Short.hashCode(shortArray[index++]);
+                case 2:
+                    hashCode = PRIME * hashCode + Short.hashCode(shortArray[index++]);
+                case 1:
+                    hashCode = PRIME * hashCode + Short.hashCode(shortArray[index++]);
+                default:
+                    break;
+            }
+            while (index < shortArray.length) {
+                hashCode =
+                        PRIME * PRIME * PRIME * PRIME * hashCode
+                                + PRIME * PRIME * PRIME * Short.hashCode(shortArray[index++])
+                                + PRIME * PRIME * Short.hashCode(shortArray[index++])
+                                + PRIME * Short.hashCode(shortArray[index++])
+                                + Short.hashCode(shortArray[index++]);
             }
             return hashCode;
         }
