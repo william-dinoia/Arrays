@@ -635,23 +635,23 @@ public final class Arrays {
             int index = 0;
             switch (byteArray.length % 4) {
                 case 0:
-                    hashCode = PRIME * hashCode + byteArray[index++];
+                    hashCode = PRIME * hashCode + (int) byteArray[index++];
                 case 3:
-                    hashCode = PRIME * hashCode + byteArray[index++];
+                    hashCode = PRIME * hashCode + (int) byteArray[index++];
                 case 2:
-                    hashCode = PRIME * hashCode + byteArray[index++];
+                    hashCode = PRIME * hashCode + (int) byteArray[index++];
                 case 1:
-                    hashCode = PRIME * hashCode + byteArray[index++];
+                    hashCode = PRIME * hashCode + (int) byteArray[index++];
                 default:
                     break;
             }
             while (index < byteArray.length) {
                 hashCode =
                         PRIME * PRIME * PRIME * PRIME * hashCode
-                                + PRIME * PRIME * PRIME * byteArray[index++]
-                                + PRIME * PRIME * byteArray[index++]
-                                + PRIME * byteArray[index++]
-                                + byteArray[index++];
+                                + PRIME * PRIME * PRIME * (int) byteArray[index++]
+                                + PRIME * PRIME * (int) byteArray[index++]
+                                + PRIME * (int) byteArray[index++]
+                                + (int) byteArray[index++];
             }
             return hashCode;
         }
