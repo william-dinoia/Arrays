@@ -709,25 +709,36 @@ public final class Arrays {
         } else {
             int hashCode = 1;
             int index = 0;
-            switch (doubleArray.length % 4) {
-                case 0:
-                    hashCode = PRIME * hashCode + Double.hashCode(doubleArray[index++]);
-                case 3:
-                    hashCode = PRIME * hashCode + Double.hashCode(doubleArray[index++]);
-                case 2:
-                    hashCode = PRIME * hashCode + Double.hashCode(doubleArray[index++]);
-                case 1:
-                    hashCode = PRIME * hashCode + Double.hashCode(doubleArray[index++]);
-                default:
-                    break;
-            }
+            long value = 0;
             while (index < doubleArray.length) {
-                hashCode =
-                        PRIME * PRIME * PRIME * PRIME * hashCode
-                                + PRIME * PRIME * PRIME * Double.hashCode(doubleArray[index++])
-                                + PRIME * PRIME * Double.hashCode(doubleArray[index++])
-                                + PRIME * Double.hashCode(doubleArray[index++])
-                                + Double.hashCode(doubleArray[index++]);
+                switch ((doubleArray.length - index) % 8) {
+                    case 0:
+                        value = Double.doubleToLongBits(doubleArray[index++]);
+                        hashCode = PRIME * hashCode + (int) (value ^ (value >>> 32));
+                    case 7:
+                        value = Double.doubleToLongBits(doubleArray[index++]);
+                        hashCode = PRIME * hashCode + (int) (value ^ (value >>> 32));
+                    case 6:
+                        value = Double.doubleToLongBits(doubleArray[index++]);
+                        hashCode = PRIME * hashCode + (int) (value ^ (value >>> 32));
+                    case 5:
+                        value = Double.doubleToLongBits(doubleArray[index++]);
+                        hashCode = PRIME * hashCode + (int) (value ^ (value >>> 32));
+                    case 4:
+                        value = Double.doubleToLongBits(doubleArray[index++]);
+                        hashCode = PRIME * hashCode + (int) (value ^ (value >>> 32));
+                    case 3:
+                        value = Double.doubleToLongBits(doubleArray[index++]);
+                        hashCode = PRIME * hashCode + (int) (value ^ (value >>> 32));
+                    case 2:
+                        value = Double.doubleToLongBits(doubleArray[index++]);
+                        hashCode = PRIME * hashCode + (int) (value ^ (value >>> 32));
+                    case 1:
+                        value = Double.doubleToLongBits(doubleArray[index++]);
+                        hashCode = PRIME * hashCode + (int) (value ^ (value >>> 32));
+                    default:
+                        break;
+                }
             }
             return hashCode;
         }
