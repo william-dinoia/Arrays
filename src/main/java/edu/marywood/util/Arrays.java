@@ -704,8 +704,6 @@ public final class Arrays {
     public static int hashCode(double[] doubleArray) {
         if (doubleArray == null) {
             return 0;
-        } else if (doubleArray.length == 0) {
-            return 1;
         } else {
             int hashCode = 1;
             int index = 0;
