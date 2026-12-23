@@ -881,23 +881,23 @@ public final class Arrays {
             int index = 0;
             switch (shortArray.length % 4) {
                 case 0:
-                    hashCode = PRIME * hashCode + Short.hashCode(shortArray[index++]);
+                    hashCode = PRIME * hashCode + (int) shortArray[index++];
                 case 3:
-                    hashCode = PRIME * hashCode + Short.hashCode(shortArray[index++]);
+                    hashCode = PRIME * hashCode + (int) shortArray[index++];
                 case 2:
-                    hashCode = PRIME * hashCode + Short.hashCode(shortArray[index++]);
+                    hashCode = PRIME * hashCode + (int) shortArray[index++];
                 case 1:
-                    hashCode = PRIME * hashCode + Short.hashCode(shortArray[index++]);
+                    hashCode = PRIME * hashCode + (int) shortArray[index++];
                 default:
                     break;
             }
             while (index < shortArray.length) {
                 hashCode =
                         PRIME * PRIME * PRIME * PRIME * hashCode
-                                + PRIME * PRIME * PRIME * Short.hashCode(shortArray[index++])
-                                + PRIME * PRIME * Short.hashCode(shortArray[index++])
-                                + PRIME * Short.hashCode(shortArray[index++])
-                                + Short.hashCode(shortArray[index++]);
+                                + PRIME * PRIME * PRIME * (int) shortArray[index++]
+                                + PRIME * PRIME * (int) shortArray[index++]
+                                + PRIME * (int) shortArray[index++]
+                                + (int) shortArray[index++];
             }
             return hashCode;
         }
