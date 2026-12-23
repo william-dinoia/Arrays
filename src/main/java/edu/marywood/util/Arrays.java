@@ -827,30 +827,39 @@ public final class Arrays {
     public static int hashCode(long[] longArray) {
         if (longArray == null) {
             return 0;
-        } else if (longArray.length == 0) {
-            return 1;
         } else {
             int hashCode = 1;
             int index = 0;
-            switch (longArray.length % 4) {
-                case 0:
-                    hashCode = PRIME * hashCode + Long.hashCode(longArray[index++]);
-                case 3:
-                    hashCode = PRIME * hashCode + Long.hashCode(longArray[index++]);
-                case 2:
-                    hashCode = PRIME * hashCode + Long.hashCode(longArray[index++]);
-                case 1:
-                    hashCode = PRIME * hashCode + Long.hashCode(longArray[index++]);
-                default:
-                    break;
-            }
+            long value = 0;
             while (index < longArray.length) {
-                hashCode =
-                        PRIME * PRIME * PRIME * PRIME * hashCode
-                                + PRIME * PRIME * PRIME * Long.hashCode(longArray[index++])
-                                + PRIME * PRIME * Long.hashCode(longArray[index++])
-                                + PRIME * Long.hashCode(longArray[index++])
-                                + Long.hashCode(longArray[index++]);
+                switch ((longArray.length - index) % 8) {
+                    case 0:
+                        value = longArray[index++];
+                        hashCode = PRIME * hashCode + (int) (value ^ (value >>> 32));
+                    case 7:
+                        value = longArray[index++];
+                        hashCode = PRIME * hashCode + (int) (value ^ (value >>> 32));
+                    case 6:
+                        value = longArray[index++];
+                        hashCode = PRIME * hashCode + (int) (value ^ (value >>> 32));
+                    case 5:
+                        value = longArray[index++];
+                        hashCode = PRIME * hashCode + (int) (value ^ (value >>> 32));
+                    case 4:
+                        value = longArray[index++];
+                        hashCode = PRIME * hashCode + (int) (value ^ (value >>> 32));
+                    case 3:
+                        value = longArray[index++];
+                        hashCode = PRIME * hashCode + (int) (value ^ (value >>> 32));
+                    case 2:
+                        value = longArray[index++];
+                        hashCode = PRIME * hashCode + (int) (value ^ (value >>> 32));
+                    case 1:
+                        value = longArray[index++];
+                        hashCode = PRIME * hashCode + (int) (value ^ (value >>> 32));
+                    default:
+                        break;
+                }
             }
             return hashCode;
         }
